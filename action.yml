@@ -166,7 +166,7 @@ runs:
     - name: Restore the database image from the Actions cache
       id: database-image-restore
       if: steps.service-images.outputs.database-missing == 'true' && inputs.service-image-cache == 'true'
-      uses: actions/cache/restore@v6
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/matomo-service-images/database
         key: ${{ steps.service-images.outputs.database-key }}
@@ -174,7 +174,7 @@ runs:
     - name: Restore the redis image from the Actions cache
       id: redis-image-restore
       if: steps.service-images.outputs.redis-missing == 'true' && inputs.service-image-cache == 'true'
-      uses: actions/cache/restore@v6
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/matomo-service-images/redis
         key: ${{ steps.service-images.outputs.redis-key }}
@@ -195,7 +195,7 @@ runs:
       id: database-image-cached
       continue-on-error: true
       if: steps.service-images.outputs.database != '' && steps.service-images.outputs.database-missing != 'true' && inputs.service-image-cache == 'true' && (github.event_name == 'push' || github.event_name == 'schedule')
-      uses: actions/cache/restore@v6
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/matomo-service-images/database
         key: ${{ steps.service-images.outputs.database-key }}
@@ -205,7 +205,7 @@ runs:
       id: redis-image-cached
       continue-on-error: true
       if: steps.service-images.outputs.redis != '' && steps.service-images.outputs.redis-missing != 'true' && inputs.service-image-cache == 'true' && (github.event_name == 'push' || github.event_name == 'schedule')
-      uses: actions/cache/restore@v6
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/matomo-service-images/redis
         key: ${{ steps.service-images.outputs.redis-key }}
@@ -229,7 +229,7 @@ runs:
     - name: Store the database image in the Actions cache
       continue-on-error: true
       if: steps.service-images-save.outcome == 'success' && steps.database-image-cached.outcome == 'success' && steps.database-image-cached.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/matomo-service-images/database
         key: ${{ steps.service-images.outputs.database-key }}
@@ -237,7 +237,7 @@ runs:
     - name: Store the redis image in the Actions cache
       continue-on-error: true
       if: steps.service-images-save.outcome == 'success' && steps.redis-image-cached.outcome == 'success' && steps.redis-image-cached.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/matomo-service-images/redis
         key: ${{ steps.service-images.outputs.redis-key }}
@@ -359,7 +359,7 @@ runs:
 
     - name: Setup PHP
       if: steps.resolve-php.outputs.version != ''
-      uses: shivammathur/setup-php@v2
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
       with:
         php-version: ${{ steps.resolve-php.outputs.version }}
         extensions: bcmath, ldap, curl, zip, pdo_mysql, mysqli, gd, redis, zlib, opcache
@@ -382,7 +382,7 @@ runs:
 
     - name: Setup Node
       if: inputs.node-version != '' && inputs.plugin-name == ''
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
       with:
         node-version: ${{ inputs.node-version }}
         cache: 'npm'
@@ -391,7 +391,7 @@ runs:
     # Caching doesn't work for plugins as older Matomo releases might not have contained a lock file
     - name: Setup Node
       if: inputs.node-version != '' && inputs.plugin-name != ''
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
       with:
         node-version: ${{ inputs.node-version }}
 
@@ -419,7 +419,7 @@ runs:
       working-directory: ${{ github.workspace }}/matomo
 
     - name: Cache dependencies
-      uses: actions/cache@v3
+      uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3.5.0
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
         key: ${{ runner.os }}-composer-${{ steps.resolve-php.outputs.version }}-${{ hashFiles('**/composer.lock') }}
