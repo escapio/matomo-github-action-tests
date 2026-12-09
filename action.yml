@@ -382,7 +382,7 @@ runs:
 
     - name: Setup Node
       if: inputs.node-version != '' && inputs.plugin-name == ''
-      uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
         cache: 'npm'
@@ -391,7 +391,7 @@ runs:
     # Caching doesn't work for plugins as older Matomo releases might not have contained a lock file
     - name: Setup Node
       if: inputs.node-version != '' && inputs.plugin-name != ''
-      uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
 
